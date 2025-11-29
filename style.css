@@ -1,0 +1,95 @@
+/* === SMOOTH GLOBAL TRANSITION === */
+* {
+  transition: background 0.8s ease, color 0.6s ease, filter 0.6s ease;
+}
+
+/* === LIGHT MODE - BUGATTI === */
+body {
+  background: url("https://cdn.pixabay.com/photo/2020/01/12/14/28/bugatti-4769992_1280.jpg")
+              center/cover no-repeat fixed;
+  color: #1a1a1a;
+  font-family: "Quicksand", sans-serif;
+  overflow-x: hidden;
+}
+
+/* overlay biar teks tetap terbaca */
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+
+/* HEADER */
+header {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(6px);
+  color: #003;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+/* NAV */
+nav {
+  background-color: rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+nav button {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid #4da3ff;
+  color: #003d7a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+nav button:hover {
+  background: #4da3ff;
+  color: white;
+  box-shadow: 0 0 10px rgba(0,150,255,0.5);
+}
+
+/* MAIN CARD */
+main {
+  background: rgba(255,255,255,0.65);
+  padding: 20px;
+  border-radius: 16px;
+  margin: 20px;
+}
+
+/* === BACKGROUND WRAPPER === */
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: opacity 1s ease;
+  z-index: -5;
+  opacity: 1;
+}
+
+/* LIGHT MODE BACKGROUND (Hutan Siang) */
+body:not(.dark-mode) .background-overlay {
+  background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1500&q=80");
+  opacity: 1;
+}
+
+/* DARK MODE BACKGROUND (Galaksi Bima Sakti) */
+body.dark-mode .background-overlay {
+  background-image: url("https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1500&q=80");
+  opacity: 1;
+}
+
+body {
+  transition: background 1s ease, color 0.6s ease;
+}
